@@ -389,8 +389,8 @@ const F=[
 ];
 const $=id=>document.getElementById(id);
 const letras=['B','R','A','G','A'];
-$('faixas').innerHTML=[0,1,2,3,5].map(i=>{const p=P[i];const l=letras[i];
- return `<button class="faixa" data-story="${i}" style="--tom:${p.tom};--t:${p.t}${i===5?';display:none':''}" ${i===5?'data-m':''}><img src="img/${p.capa||p.f[0]}.jpg" alt="" ${i>2?'loading="lazy"':''}>${l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:''}<span class="faixa__nome">${p.c}</span></button>`}).join('');
+$('faixas').innerHTML=[0,1,2,3,4].map(i=>{const p=P[i];const l=letras[i];
+ return `<button class="faixa" data-story="${i}" style="--tom:${p.tom};--t:${p.t}${i===4?';display:none':''}" ${i===4?'data-m':''}><img src="img/${p.capa||p.f[0]}.jpg" alt="" ${i>2?'loading="lazy"':''}>${l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:''}<span class="faixa__nome">${p.c}</span></button>`}).join('');
 
 $('alvos').innerHTML=P.slice(0,6).map((p,i)=>`<li class="alvo" style="--tom:${p.tom}"><button data-story="${i}" style="display:contents"><i><img src="img/${p.f[0]}.jpg" alt=""></i><span>${p.c}</span></button></li>`).join('');
 const capa=(f,i)=>f[5]?`<span class="peca__midia"><img src="img/${f[5]}.jpg" alt="" loading="lazy"></span>`:`<span class="peca__capa"><small>capa do filme atual</small>${f[0]}</span>`;
