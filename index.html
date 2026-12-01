@@ -226,7 +226,7 @@ html,body{background:var(--papel);color:var(--preto)}
 @media(max-width:900px){.perfil__nome{font-size:22vw}.perfil__lado{font-size:.4em}.perfil__janela{min-height:.7em}}
 .rodape-faixas{grid-template-columns:1.5fr .75fr .75fr 2.5fr}
 .faixa:hover .faixa__nome{background:var(--tinta);color:var(--limao)}
-@media(max-width:900px){.faixas{grid-template-columns:repeat(6,1fr)}.faixa{grid-column:span 2}.faixa:nth-child(n+4){grid-column:span 3}.rodape-faixas{grid-template-columns:1fr 1.25fr}}
+@media(max-width:900px){.faixas{grid-template-columns:repeat(6,1fr)}.faixa{grid-column:span 2}.faixa:nth-child(n+4){grid-column:span 3}.faixa[data-m]{display:block!important}.rodape-faixas{grid-template-columns:1fr 1.25fr}}
 .visor{aspect-ratio:auto;overflow:visible;background:none}
 .visor__face{aspect-ratio:9/16;overflow:hidden;position:relative;background:var(--t1)}
 .visor__face img{width:100%;height:100%;object-fit:cover;display:block}
