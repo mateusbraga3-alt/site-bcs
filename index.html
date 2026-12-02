@@ -271,6 +271,7 @@ html,body{background:var(--papel);color:var(--preto)}
 .so-cel{display:none}@media(max-width:900px){.so-web{display:none}.nav__bcs{gap:0!important}.nav__itens>.nav__bcs svg,.nav__itens>.nav__bcs[aria-current] svg{background:none;padding:0;width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px var(--limao)}.nav__itens>.nav__bcs:not([aria-current]) svg{box-shadow:none}}
 .passa,:root .passa{background:rgba(255,255,255,.62);color:#101114;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:500}.passa:hover{background:rgba(255,255,255,.9);color:#101114}
 .passa{width:26px;height:26px;font-size:16px}@media(hover:none),(max-width:900px){.passa{width:22px;height:22px;font-size:13px;top:calc(50% - 11px)}}
+.peca__midia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#101114}
 </style>
 
 
@@ -379,17 +380,17 @@ const P=[
  {n:'Wallison & Eduarda',c:'Wallison & Eduarda',k:'Wedding',tom:'var(--t1)',t:'var(--tx)',f:['cw-1','cw-2','cw-3','cw-4','cw-5','cw-6','cw-7','cw-8']}
 ];
 const F=[
- ['Marcelo Magno','Marcelo Magno Alfaiataria, 2026','0:36','var(--t1)','var(--tx)','mm-3'],
- ['O que é bom dura muito','@gustavopeq × @stanley1913_brasil, 2026','1:00','var(--t1)','var(--tx)'],
- ['Nuy Atlântida','2025','1:09','var(--t2)','var(--tx)'],
- ['Dia dos Pais','Multiimob, 2026','2:33','var(--t2)','var(--tx)',null,1],
- ['Places World','2025','1:10','var(--t2)','var(--tx)'],
- ['Parreiras 155','Veronez Imóveis, 2025','0:48','var(--t1)','var(--tx)'],
- ['Malmo','Veronez Imóveis, 2026','0:51','var(--t1)','var(--tx)'],
- ['Retrofit','Veronez Imóveis, 2026','1:17','var(--t1)','var(--tx)'],
- ['Brava','Veronez Imóveis, 2026','1:00','var(--t1)','var(--tx)'],
- ['Viver no Malmo','Veronez Imóveis, 2025','1:08','var(--t1)','var(--tx)'],
- ['Tree Haus','Veronez Imóveis, 2025','0:22','var(--t1)','var(--tx)']
+ ['Marcelo Magno','Marcelo Magno Alfaiataria, 2026','0:36','var(--t1)','var(--tx)','mm-3',null,'marcelo-magno','marcelo-magno'],
+ ['O que é bom dura muito','@gustavopeq × @stanley1913_brasil, 2026','1:00','var(--t1)','var(--tx)',null,null,'stanley','stanley'],
+ ['Nuy Atlântida','2025','1:09','var(--t2)','var(--tx)',null,null,'nuy-atlantida','nuy-atlantida'],
+ ['Dia dos Pais','Multiimob, 2026','2:33','var(--t2)','var(--tx)',null,1,'dia-dos-pais-h','dia-dos-pais'],
+ ['Places World','2025','1:10','var(--t2)','var(--tx)',null,null,'places-world','places-world'],
+ ['Parreiras 155','Veronez Imóveis, 2025','0:48','var(--t1)','var(--tx)',null,null,'veronez-parreiras','veronez-parreiras'],
+ ['Malmo','Veronez Imóveis, 2026','0:51','var(--t1)','var(--tx)',null,null,'veronez-malmo','veronez-malmo'],
+ ['Retrofit','Veronez Imóveis, 2026','1:17','var(--t1)','var(--tx)',null,null,'veronez-retrofit','veronez-retrofit'],
+ ['Brava','Veronez Imóveis, 2026','1:00','var(--t1)','var(--tx)',null,null,'veronez-brava','veronez-brava'],
+ ['Viver no Malmo','Veronez Imóveis, 2025','1:08','var(--t1)','var(--tx)',null,null,'veronez-viver-malmo','veronez-viver-malmo'],
+ ['Tree Haus','Veronez Imóveis, 2025','0:22','var(--t1)','var(--tx)',null,null,'veronez-tree-haus','veronez-tree-haus']
 ];
 const $=id=>document.getElementById(id);
 const letras=['B','R','A','G','A'];
@@ -397,7 +398,7 @@ $('faixas').innerHTML=[0,1,2,3,4].map(i=>{const p=P[i];const l=letras[i];
  return `<button class="faixa" data-story="${i}" style="--tom:${p.tom};--t:${p.t}${i===4?';display:none':''}" ${i===4?'data-m':''}><img src="img/${p.capa||p.f[0]}.jpg" alt="" ${i>2?'loading="lazy"':''}>${l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:''}<span class="faixa__nome">${p.c}</span></button>`}).join('');
 
 $('alvos').innerHTML=P.slice(0,6).map((p,i)=>`<li class="alvo" style="--tom:${p.tom}"><button data-story="${i}" style="display:contents"><i><img src="img/${p.f[0]}.jpg" alt=""></i><span>${p.c}</span></button></li>`).join('');
-const capa=(f,i)=>f[5]?`<span class="peca__midia"><img src="img/${f[5]}.jpg" alt="" loading="lazy"></span>`:`<span class="peca__capa"><small>capa do filme atual</small>${f[0]}</span>`;
+const capa=(f,i)=>f[7]?`<span class="peca__midia"><video src="https://braga-creative-studio.vercel.app/midia/loops/${f[7]}.mp4" poster="https://braga-creative-studio.vercel.app/midia/posters/${f[8]}.jpg" muted loop playsinline autoplay preload="metadata"></video></span>`:f[5]?`<span class="peca__midia"><img src="img/${f[5]}.jpg" alt="" loading="lazy"></span>`:`<span class="peca__capa"><small>capa do filme atual</small>${f[0]}</span>`;
 const fotos=()=>P.map((p,i)=>`<div class="peca${p.d?' destaque':''}" role="button" tabindex="0" data-story="${i}" data-p="${i}" data-k="0" style="--tom:${p.tom};--t:${p.t}"><span class="peca__midia"><img src="img/${p.f[0]}.jpg" alt="${p.n}" loading="lazy"></span><span class="peca__texto"><b>${p.n}</b><small>${p.k}</small></span>${p.f.length>1?`<button class="passa passa--ant" data-d="-1" aria-label="Foto anterior">‹</button><button class="passa passa--prox" data-d="1" aria-label="Próxima foto">›</button><span class="pontos">${p.f.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<i class="vela"></i></div>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('.passa');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest('.peca'),p=P[+c.dataset.p],n=p.f.length,k=((+c.dataset.k+ +b.dataset.d)%n+n)%n;c.dataset.k=k;c.querySelector('.peca__midia img').src='img/'+p.f[k]+'.jpg';c.querySelectorAll('.pontos i').forEach((d,j)=>d.classList.toggle('on',j===k))},true);
 const filmes=()=>F.map(f=>`<a class="peca ${f[6]?'larga':''}" href="#trabalhos" style="--tom:${f[3]};--t:${f[4]}">${capa(f)}<span class="peca__texto"><b>${f[0]}</b><small>${f[1]}</small></span><span class="peca__dur">${f[2]}</span><i class="vela"></i></a>`).join('');
