@@ -435,11 +435,11 @@ $('creditos').addEventListener('mousemove',e=>{const a=e.target.closest('[data-l
 $('creditos').addEventListener('click',e=>{const a=e.target.closest('[data-abre]');if(a){e.stopPropagation();a.parentElement.classList.toggle('aberto')}},true);
 $('creditos').addEventListener('mouseleave',()=>visor.classList.remove('aberto'));
 const K=[['Essência','Meia diária','var(--t1)','var(--tx)','Para marcas, artistas e creators que precisam de imagem forte, rápido. Meia diária, uma locação, 20 fotos tratadas e um vídeo de até 30 s. Entrega em 7 dias úteis.'],
-['Coleção','1 diária','var(--t2)','var(--tx)','Para lançar uma coleção, um produto ou um empreendimento com narrativa. Conceito, uma diária, 40 fotos, filme de 60 s e 3 cortes verticais. Entrega em 10 dias úteis.'],
+['Coleção','1 diária','var(--t2)','var(--tx)','Para lançar uma coleção, um produto ou um empreendimento com narrativa. Conceito, uma diária, 40 fotos, filme de 60 s e 3 cortes. Entrega em 10 dias úteis.'],
 ['Campanha','2 diárias','var(--t1)','var(--tx)','Para o lançamento mais importante do ano. Pré-produção completa, equipe sob medida, 60+ fotos, filme e 6 cortes. Entrega em 15 dias úteis.'],
 ['Conteúdo mensal','Contrato de 3 meses','var(--t2)','var(--tx)','Para quem quer presença constante. Uma diária por mês, 4 reels e 20 fotos, com calendário.'],
 ['Evento','Por cobertura','var(--t1)','var(--tx)','Lançamentos, palestras, shows e festas. Fotos no dia seguinte e um filme de destaques.'],
-['Imóveis','Por empreendimento','var(--t2)','var(--tx)','Filme vertical, fotos e drone para lançamentos e imóveis à venda.']];
+['Imóveis','Por empreendimento','var(--t2)','var(--tx)','Filme, fotos e drone para lançamentos e imóveis à venda.']];
 $('formatos').innerHTML=K.map(k=>{const msg=encodeURIComponent(`Olá, Mateus. Vim pelo site da Braga Creative Studio e quero um orçamento para o formato ${k[0]} (${k[1].toLowerCase()}). Meu projeto é:`);return `<li><div class="linha formato"><span>${k[0]}</span><small>${k[1]}</small><a class="botao pede" href="https://wa.me/5551993746718?text=${msg}" target="_blank" rel="noopener">Pedir orçamento de ${k[0].toLowerCase()} <span aria-hidden="true">→</span></a></div></li>`}).join('');
 
 $('barras').innerHTML=['var(--b1)','var(--b2)','var(--b3)','var(--b4)','var(--b3)','var(--b2)'].map((c,i)=>`<i style="--tom:${c};--i:${i}"></i>`).join('');
