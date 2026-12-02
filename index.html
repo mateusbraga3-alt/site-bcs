@@ -335,6 +335,7 @@ html,body{background:var(--papel);color:var(--preto)}
 .galeria{min-height:0;padding-bottom:8vh}.creditos{padding:13vh var(--lado) 11vh}.creditos.formatos{padding-top:4vh!important}.creditos h2{margin-bottom:7vh}.sobre{padding:10vh var(--lado)}
 @media(max-width:900px){.galeria{padding-bottom:20px}.creditos{padding:44px var(--lado) 44px}.creditos h2{margin-bottom:36px}.creditos.formatos{padding-top:20px!important}.sobre{padding:60px var(--lado)}}
 .bio__nome{font-weight:680;font-stretch:110%;letter-spacing:-.02em;font-size:1.06em}
+.sobre__foto{aspect-ratio:4/5;overflow:hidden;max-width:520px}.sobre__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
 </style>
 
 
@@ -391,7 +392,7 @@ html,body{background:var(--papel);color:var(--preto)}
 </section>
 
 <section class="sobre" id="sobre">
-  <div class="ph">Seu retrato no set entra aqui</div>
+  <figure class="sobre__foto"><img src="img/mateus-braga.jpg" alt="Mateus Braga fotografando" loading="lazy"></figure>
   <div>
     <h2 class="titulao">Quem está<br>por trás da lente</h2>
     <p>Braga Creative Studio é o estúdio de Mateus Braga. Ele cria, filma, fotografa e edita cada projeto de ponta a ponta, e monta equipe sob medida quando a história pede.</p>
