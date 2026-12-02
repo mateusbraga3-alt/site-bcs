@@ -272,6 +272,7 @@ html,body{background:var(--papel);color:var(--preto)}
 .passa,:root .passa{background:rgba(255,255,255,.62);color:#101114;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:500}.passa:hover{background:rgba(255,255,255,.9);color:#101114}
 .passa{width:26px;height:26px;font-size:16px}@media(hover:none),(max-width:900px){.passa{width:22px;height:22px;font-size:13px;top:calc(50% - 11px)}}
 .peca__midia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#101114}
+@media(min-width:901px){.grade.grade--filmes{grid-template-columns:repeat(5,1fr)}}@media(max-width:900px){.grade--filmes .peca.larga{grid-column:auto;aspect-ratio:9/16}}
 </style>
 
 
@@ -297,7 +298,7 @@ html,body{background:var(--papel);color:var(--preto)}
           <span class="avatar__logo"><svg class="bcs-b" viewBox="0 0 160 196" aria-hidden="true"><path fill="currentColor" d="M0,193.23V4.32h83.39q19.43,0,32.92,5.53t20.38,15.92,6.88,24.97q0,16.19-7.96,27.25-7.96,11.07-23.07,14.84l-.54-5.12q12.68,2.7,21.99,9.44,9.31,6.75,14.44,16.6,5.12,9.85,5.13,22.26,0,14.31-4.86,24.97-4.86,10.66-14.03,17.94-9.18,7.29-21.46,10.8-12.28,3.51-27.12,3.51H0ZM43.18,80.15h33.73q7.02,0,12.01-2.29,4.99-2.29,7.56-6.48,2.56-4.18,2.56-10.12,0-8.63-5.93-13.63-5.94-4.99-17.82-4.99h-32.11V80.15ZM43.18,154.91h41.29q7.55,0,12.82-2.43,5.26-2.43,8.23-7.15,2.97-4.72,2.97-11.47,0-6.21-3.11-10.53-3.1-4.31-8.77-6.61-5.66-2.29-13.49-2.3h-39.94V154.91Z"/></svg></span>
         </button>
         <div class="perfil__texto">
-          <ul class="contas"><li><b>11</b> filmes</li><li><b>14</b> ensaios</li><li><b>12</b> marcas</li></ul>
+          <ul class="contas"><li><b>9</b> filmes</li><li><b>14</b> ensaios</li><li><b>12</b> marcas</li></ul>
           <p class="bio"><strong>Vídeo e fotografia</strong><br>Filmes verticais, campanhas e ensaios para marcas, pessoas e lugares. Do roteiro à entrega, com quem cria.</p>
         </div>
         <div class="perfil__acoes"><a class="botao" href="#orcamento">Pedir orçamento</a><a class="botao botao--linha" href="#trabalhos">Ver trabalhos</a></div>
@@ -305,7 +306,7 @@ html,body{background:var(--papel);color:var(--preto)}
       <ul class="alvos" id="alvos"></ul>
     </div>
     <div class="faixas" id="faixas"></div>
-    <div class="rodape-faixas"><span class="assina">Creative Studio</span><span>11 filmes</span><span>14 ensaios</span><span class="role">Role para abrir o perfil</span></div>
+    <div class="rodape-faixas"><span class="assina">Creative Studio</span><span>9 filmes</span><span>14 ensaios</span><span class="role">Role para abrir o perfil</span></div>
   </div>
 </section>
 
@@ -388,9 +389,7 @@ const F=[
  ['Parreiras 155','Veronez Imóveis, 2025','0:48','var(--t1)','var(--tx)',null,null,'veronez-parreiras','veronez-parreiras'],
  ['Malmo','Veronez Imóveis, 2026','0:51','var(--t1)','var(--tx)',null,null,'veronez-malmo','veronez-malmo'],
  ['Retrofit','Veronez Imóveis, 2026','1:17','var(--t1)','var(--tx)',null,null,'veronez-retrofit','veronez-retrofit'],
- ['Brava','Veronez Imóveis, 2026','1:00','var(--t1)','var(--tx)',null,null,'veronez-brava','veronez-brava'],
- ['Viver no Malmo','Veronez Imóveis, 2025','1:08','var(--t1)','var(--tx)',null,null,'veronez-viver-malmo','veronez-viver-malmo'],
- ['Tree Haus','Veronez Imóveis, 2025','0:22','var(--t1)','var(--tx)',null,null,'veronez-tree-haus','veronez-tree-haus']
+ ['Brava','Veronez Imóveis, 2026','1:00','var(--t1)','var(--tx)',null,null,'veronez-brava','veronez-brava']
 ];
 const $=id=>document.getElementById(id);
 const letras=['B','R','A','G','A'];
@@ -403,7 +402,7 @@ const fotos=()=>P.map((p,i)=>`<div class="peca${p.d?' destaque':''}" role="butto
 document.addEventListener('click',e=>{const b=e.target.closest('.passa');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest('.peca'),p=P[+c.dataset.p],n=p.f.length,k=((+c.dataset.k+ +b.dataset.d)%n+n)%n;c.dataset.k=k;c.querySelector('.peca__midia img').src='img/'+p.f[k]+'.jpg';c.querySelectorAll('.pontos i').forEach((d,j)=>d.classList.toggle('on',j===k))},true);
 const filmes=()=>F.map(f=>`<a class="peca ${f[6]?'larga':''}" href="#trabalhos" style="--tom:${f[3]};--t:${f[4]}">${capa(f)}<span class="peca__texto"><b>${f[0]}</b><small>${f[1]}</small></span><span class="peca__dur">${f[2]}</span><i class="vela"></i></a>`).join('');
 let aba='fotos';
-const grade=()=>{$('grade').innerHTML=aba==='fotos'?fotos():filmes();obs()};
+const grade=()=>{$('grade').classList.toggle('grade--filmes',aba!=='fotos');$('grade').innerHTML=aba==='fotos'?fotos():filmes();obs()};
 document.querySelector('.abas').addEventListener('click',e=>{const b=e.target.closest('[data-aba]');if(!b)return;aba=b.dataset.aba;document.querySelectorAll('[data-aba]').forEach(x=>x.setAttribute('aria-selected',x===b));grade()});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target)}}),{threshold:.25});
 const obs=()=>document.querySelectorAll('.peca').forEach(el=>io.observe(el));
@@ -418,7 +417,7 @@ const G=[
  ['Andre Sanchez × NXT House',[['Fitness','Fotos',9]]],
  ['Pucca',[['Evento de marca','Fotos',10]]],
  ['Wallison & Eduarda',[['Wedding','Fotos',11]]],
- ['Veronez Imóveis',[['Parreiras 155','Filme'],['Malmo','Filme'],['Retrofit','Filme'],['Brava','Filme'],['Viver no Malmo','Filme'],['Tree Haus','Filme']]],
+ ['Veronez Imóveis',[['Parreiras 155','Filme'],['Malmo','Filme'],['Retrofit','Filme'],['Brava','Filme']]],
  ['Gustavo Peq × Stanley',[['O que é bom dura muito','Filme']]],
  ['Places World',[['Places World','Filme']]],
  ['Nuy Atlântida',[['Nuy Atlântida','Filme']]],
