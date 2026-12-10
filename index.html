@@ -339,6 +339,19 @@ html,body{background:var(--papel);color:var(--preto)}
 .formatos .formato{grid-template-columns:1fr auto!important}.formatos__cta{display:flex;justify-content:center;margin-top:40px}.formatos__cta .botao{min-width:260px;justify-content:center}
 .sobre__foto img{object-position:50% 30%}
 .st__zona button{background:transparent!important;-webkit-tap-highlight-color:transparent;outline:none;border:0;opacity:1}.st__zona button:focus,.st__zona button:active,.st__zona button:hover{background:transparent!important}.st__face img{background:#000}
+/* mobile: sobre e fim compactos */
+@media(max-width:900px){
+.sobre{display:flex;flex-direction:column;gap:0;padding:48px var(--lado) 40px}
+.sobre>div{display:contents}
+.sobre h2{order:1;font-size:clamp(38px,11vw,56px);margin-bottom:20px}
+.sobre__foto{order:2;width:100%;max-width:none;aspect-ratio:4/5;max-height:58svh;margin:0 0 22px}
+.sobre p{order:3;font-size:17px;margin-bottom:10px}
+.fim{height:auto;padding-bottom:var(--doca)}
+.fim__barras{position:absolute;inset:0;height:100%}
+.fim__barras i{transform:none!important}
+.fim__cena{position:relative;height:auto;margin-top:0;gap:24px;padding:64px var(--lado) 56px}
+.fim footer{position:relative;inset:auto}
+}
 </style>
 
 
@@ -410,7 +423,7 @@ html,body{background:var(--papel);color:var(--preto)}
     <h2 class="titulao">O próximo<br>pode ser o <em>seu.</em></h2>
     <a class="botao" style="--passa:#fff" href="https://wa.me/5551998905258?text=Oi%2C%20Mateus!%20Vi%20o%20site%20da%20Braga%20Creative%20Studio%20e%20quero%20um%20or%C3%A7amento.">Pedir orçamento no WhatsApp</a>
   </div>
-  <footer><span>Braga Creative Studio</span><span>@bragacreatives · +55 51 99374-6718</span><a href="#topo">Voltar ao início</a></footer>
+  <footer><span>Braga Creative Studio</span><span>@bragacreatives · +55 51 99890-5258</span><a href="#topo">Voltar ao início</a></footer>
 </section>
 </main>
 
