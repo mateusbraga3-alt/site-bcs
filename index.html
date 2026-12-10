@@ -336,6 +336,8 @@ html,body{background:var(--papel);color:var(--preto)}
 @media(max-width:900px){.galeria{padding-bottom:20px}.creditos{padding:44px var(--lado) 44px}.creditos h2{margin-bottom:36px}.creditos.formatos{padding-top:20px!important}.sobre{padding:60px var(--lado)}}
 .bio__nome{font-weight:680;font-stretch:110%;letter-spacing:-.02em;font-size:1.06em}
 .sobre__foto{aspect-ratio:4/5;overflow:hidden;max-width:520px}.sobre__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
+.formatos .formato{grid-template-columns:1fr auto!important}.formatos__cta{display:flex;justify-content:center;margin-top:40px}.formatos__cta .botao{min-width:260px;justify-content:center}
+.sobre__foto img{object-position:50% 50%}
 </style>
 
 
@@ -389,6 +391,7 @@ html,body{background:var(--papel);color:var(--preto)}
 <section class="creditos formatos" style="padding-top:4vh">
   <h2 class="titulao">Formatos</h2>
   <ul id="formatos"></ul>
+  <div class="formatos__cta"><a class="botao" href="https://wa.me/5551998905258?text=Ol%C3%A1%2C%20Mateus.%20Vim%20pelo%20site%20da%20Braga%20Creative%20Studio%20e%20quero%20um%20or%C3%A7amento.%20Meu%20projeto%20%C3%A9%3A" target="_blank" rel="noopener">Pedir orçamento <span aria-hidden="true">→</span></a></div>
 </section>
 
 <section class="sobre" id="sobre">
@@ -527,7 +530,7 @@ const K=[['Essência','Meia diária','var(--t1)','var(--tx)','Para marcas, artis
 ['Conteúdo mensal','Contrato de 3 meses','var(--t2)','var(--tx)','Para quem quer presença constante. Uma diária por mês, 4 reels e 20 fotos, com calendário.'],
 ['Evento','Por cobertura','var(--t1)','var(--tx)','Lançamentos, palestras, shows e festas. Fotos no dia seguinte e um filme de destaques.'],
 ['Imóveis','Por empreendimento','var(--t2)','var(--tx)','Filme, fotos e drone para lançamentos e imóveis à venda.']];
-$('formatos').innerHTML=K.map(k=>{const msg=encodeURIComponent(`Olá, Mateus. Vim pelo site da Braga Creative Studio e quero um orçamento para o formato ${k[0]} (${k[1].toLowerCase()}). Meu projeto é:`);return `<li><div class="linha formato"><span>${k[0]}</span><small>${k[1]}</small><a class="botao pede" href="https://wa.me/5551998905258?text=${msg}" target="_blank" rel="noopener">Pedir orçamento de ${k[0].toLowerCase()} <span aria-hidden="true">→</span></a></div></li>`}).join('');
+$('formatos').innerHTML=K.map(k=>{const msg=encodeURIComponent(`Olá, Mateus. Vim pelo site da Braga Creative Studio e quero um orçamento para o formato ${k[0]} (${k[1].toLowerCase()}). Meu projeto é:`);return `<li><div class="linha formato"><span>${k[0]}</span><small>${k[1]}</small></div></li>`}).join('');
 
 $('barras').innerHTML=['var(--b1)','var(--b2)','var(--b3)','var(--b4)','var(--b3)','var(--b2)'].map((c,i)=>`<i style="--tom:${c};--i:${i}"></i>`).join('');
 const ab=$('abertura'),pf=$('perfil'),fx=[...document.querySelectorAll('.faixa')],alv=[...document.querySelectorAll('.alvo')],fim=$('orcamento'),bars=[...document.querySelectorAll('.fim__barras i')],rod=document.querySelector('.rodape-faixas');
