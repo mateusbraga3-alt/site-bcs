@@ -338,6 +338,7 @@ html,body{background:var(--papel);color:var(--preto)}
 .sobre__foto{aspect-ratio:4/5;overflow:hidden;max-width:520px}.sobre__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
 .formatos .formato{grid-template-columns:1fr auto!important}.formatos__cta{display:flex;justify-content:center;margin-top:40px}.formatos__cta .botao{min-width:260px;justify-content:center}
 .sobre__foto img{object-position:50% 50%}
+.st__zona button{background:transparent!important;-webkit-tap-highlight-color:transparent;outline:none;border:0;opacity:1}.st__zona button:focus,.st__zona button:active,.st__zona button:hover{background:transparent!important}.st__face img{background:#000}
 </style>
 
 
@@ -546,7 +547,7 @@ const gapFix=()=>{const g=$('trabalhos');if(innerWidth>900){g.style.marginTop=''
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
 let sp=0,si=0,timer;
 const LEG={'fl-3':'Campanha de fim de ano.','mm-5':'Ajuste fino, de perto.','mm-1':'Alfaiataria vestida no dia a dia.','vj-1':'Quadra, rede e personalidade.','wf-2':'Antes da largada.','na-1':'Morar perto do mar.','dg-1':'Presskit para a próxima temporada.','c3-2':'Luz de tarde, casa em silêncio.','vl-1':'Um dia em casa no Singapura.'};
-const show=()=>{const p=P[sp];$('stImg').src='img/'+p.f[si]+'.jpg';$('stImg').style.objectPosition=fp(p.f[si]);{const l=LEG[p.f[si]]||'';$('stLeg').textContent=l;$('stLeg').hidden=!l;$('stPedir').href='https://wa.me/5551998905258?text='+encodeURIComponent('Olá, Mateus. Vi o trabalho '+p.n+' no site da Braga Creative Studio e quero algo assim.')}$('stT').textContent=p.n;$('stS').textContent=p.k;$('stAv').style.setProperty('--tom',p.tom);
+const show=()=>{const p=P[sp];{const u='img/'+p.f[si]+'.jpg',im=$('stImg'),pre=new Image();pre.src=u;const tok=(window._stTok=(window._stTok||0)+1);(pre.decode?pre.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(window._stTok===tok)im.src=u});const nx=p.f[si+1]||(P[sp+1]&&P[sp+1].f[0]);if(nx){const q=new Image();q.src='img/'+nx+'.jpg'}}$('stImg').style.objectPosition=fp(p.f[si]);{const l=LEG[p.f[si]]||'';$('stLeg').textContent=l;$('stLeg').hidden=!l;$('stPedir').href='https://wa.me/5551998905258?text='+encodeURIComponent('Olá, Mateus. Vi o trabalho '+p.n+' no site da Braga Creative Studio e quero algo assim.')}$('stT').textContent=p.n;$('stS').textContent=p.k;$('stAv').style.setProperty('--tom',p.tom);
  $('stProg').innerHTML=p.f.map((_,i)=>`<i class="${i<si?'ok':i===si?'now':''}"><b></b></i>`).join('');clearTimeout(timer);timer=setTimeout(()=>step(1),4000)};
 const step=d=>{si+=d;if(si<0){sp=(sp+P.length-1)%P.length;si=0}else if(si>=P[sp].f.length){sp++;si=0;if(sp>=P.length){close();return}}show()};
 const open=i=>{sp=i;si=0;$('st').hidden=false;document.body.style.overflow='hidden';show()};
