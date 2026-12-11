@@ -285,7 +285,7 @@ html,body{background:var(--papel);color:var(--preto)}
 .passa,:root .passa{background:rgba(255,255,255,.62);color:#101114;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:500}.passa:hover{background:rgba(255,255,255,.9);color:#101114}
 .passa{width:26px;height:26px;font-size:16px}@media(hover:none),(max-width:900px){.passa{width:22px;height:22px;font-size:13px;top:calc(50% - 11px)}}
 .peca__midia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#101114}
-@media(min-width:901px){.grade.grade--filmes{grid-template-columns:repeat(6,1fr)}}@media(max-width:900px){.grade--filmes .peca.larga{grid-column:auto;aspect-ratio:3/4}}
+@media(min-width:901px){.grade.grade--filmes{grid-template-columns:repeat(3,1fr);max-width:1080px;margin-inline:auto}}@media(max-width:900px){.grade--filmes .peca.larga{grid-column:auto;aspect-ratio:3/4}}
 .po,.re{position:fixed;inset:0;z-index:85;background:#0c0d10e6;display:grid;place-items:center;padding:16px}
 .po[hidden],.re[hidden]{display:none}
 .po__card{width:min(480px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--papel);color:var(--preto);border-radius:4px}
@@ -468,13 +468,13 @@ B:"M-3 -3H208.5V584.7H-3ZM14.0 14.0V533.7H102.8A88.8 88.8 0 0 0 191.5 445.0V102.
 R:"M-3 -3H208.5V584.7H-3ZM14.0 14.0V533.7H191.5V102.8A88.8 88.8 0 0 0 102.8 14.0ZM70.8 65.1H102.8A31.9 31.9 0 0 1 134.7 97.1V237.1A31.9 31.9 0 0 1 102.8 269.1H70.8V65.1ZM70.8 320.2H102.8A31.9 31.9 0 0 1 134.7 352.1V533.7H70.8V320.2ZM177.3 274.8H191.5V314.5H177.3A14.2 14.2 0 0 1 163.1 300.3V289.0A14.2 14.2 0 0 1 177.3 274.8Z",
 A:"M-3 -3H208.5V584.7H-3ZM102.8 14.0A88.8 88.8 0 0 0 14.0 102.8V533.7H191.5V102.8A88.8 88.8 0 0 0 102.8 14.0ZM102.8 65.1H102.8A31.9 31.9 0 0 1 134.7 97.1V305.0H70.8V97.1A31.9 31.9 0 0 1 102.8 65.1ZM70.8 356.2H134.7V533.7H70.8V356.2Z",
 G:"M-3 -3H208.5V584.7H-3ZM102.8 14.0A88.8 88.8 0 0 0 14.0 102.8V445.0A88.8 88.8 0 0 0 102.8 533.7H102.8A88.8 88.8 0 0 0 191.5 445.0V102.8A88.8 88.8 0 0 0 102.8 14.0ZM102.8 65.1H102.8A31.9 31.9 0 0 1 134.7 97.1V281.5H70.8V97.1A31.9 31.9 0 0 1 102.8 65.1ZM70.8 280.5H106.3V333.6H70.8V280.5ZM70.8 332.6H134.7V450.6A31.9 31.9 0 0 1 102.8 482.6H102.8A31.9 31.9 0 0 1 70.8 450.6V332.6ZM133.7 102.8H191.5V281.5H133.7V102.8Z"};
-const FOCO={"as-1":7,"as-2":32,"as-3":36,"as-4":30,"as-5":30,"au-1":31,"au-2":30,"au-3":30,"au-5":24,"au-6":44,"au-7":30,"c3-1":17,"c3-2":24,"cw-1":37,"cw-2":30,"cw-3":25,"cw-4":16,"cw-5":36,"cw-6":24,"cw-7":34,"cw-8":30,"dg-1":30,"dg-2":71,"dg-3":30,"fl-10":56,"fl-3":17,"fl-5":22,"fl-6":19,"fl-7":17,"fl-8":25,"fl-9":24,"mm-1":31,"mm-10":30,"mm-11":48,"mm-12":30,"mm-3":19,"mm-5":68,"mm-6":39,"mm-7":22,"mm-8":19,"mm-9":44,"na-1":30,"na-2":30,"na-3":30,"pu-1":30,"pu-2":30,"pu-3":30,"pu-4":45,"pu-5":54,"vj-1":51,"vj-2":38,"vj-3":29,"vj-4":30,"vj-5":52,"vl-1":36,"vl-2":30,"vl-3":43,"wf-1":30,"wf-2":30,"wf-3":30};const fp=n=>`50% ${FOCO[n]??30}%`;
+const FOCO={"a2-1":18,"as-1":7,"as-2":32,"as-3":36,"as-4":30,"as-5":30,"au-1":31,"au-2":30,"au-3":30,"au-5":24,"au-6":44,"au-7":30,"c3-1":17,"c3-2":24,"cw-1":37,"cw-2":30,"cw-3":25,"cw-4":16,"cw-5":36,"cw-6":24,"cw-7":34,"cw-8":30,"dg-1":30,"dg-2":71,"dg-3":30,"fl-10":56,"fl-3":17,"fl-5":22,"fl-6":19,"fl-7":17,"fl-8":25,"fl-9":24,"mm-1":31,"mm-10":30,"mm-11":48,"mm-12":30,"mm-3":19,"mm-5":68,"mm-6":39,"mm-7":22,"mm-8":19,"mm-9":44,"na-1":30,"na-2":30,"na-3":30,"pu-1":30,"pu-2":30,"pu-3":30,"pu-4":45,"pu-5":54,"vj-1":51,"vj-2":38,"vj-3":29,"vj-4":30,"vj-5":52,"vl-1":36,"vl-2":30,"vl-3":43,"wf-1":30,"wf-2":30,"wf-3":30};const fp=n=>`50% ${FOCO[n]??30}%`;
 const P=[
  {n:'Camila Guollo × Flor Linda',c:'Camila Guollo',capa:'fl-5',k:'Campanha',tom:'var(--t1)',t:'var(--tx)',f:['fl-6','fl-5','fl-7','fl-3','fl-8','fl-9','fl-10']},
  {n:'Marcelo Magno Alfaiataria',c:'Marcelo Magno',k:'Marca',tom:'var(--t2)',t:'var(--tx)',f:['mm-5','mm-6','mm-7','mm-8','mm-9','mm-10','mm-11','mm-12']},
  {n:'Vivi Jantsch',c:'Vivi Jantsch',k:'Editorial',tom:'var(--t1)',t:'var(--tx)',f:['vj-1','vj-2','vj-3','vj-4','vj-5']},
  {n:'Wallison Fortes',c:'Wallison',k:'Atleta',tom:'var(--t2)',t:'var(--tx)',f:['wf-2','wf-1','wf-3']},
- {n:'Aura Experience',c:'Aura Experience',k:'Evento',tom:'var(--t1)',t:'var(--tx)',f:['au-1','au-3','au-5','au-6','au-2','au-7']},
+ {n:'Aura Experience',c:'Aura Experience',k:'Evento',tom:'var(--t1)',t:'var(--tx)',f:['a2-1','a2-2','a2-3','a2-4','a2-5','a2-6','a2-7','a2-8','a2-9','a2-10','a2-11','a2-12','a2-13','a2-14','a2-15','a2-16','a2-17','a2-18','a2-19','a2-20','a2-21','a2-22','a2-23','a2-24','a2-25','a2-26','a2-27','a2-28','a2-29','a2-30']},
  {n:'Camila Guollo × Natus Residence',c:'Natus Residence',k:'Lifestyle',tom:'var(--t1)',t:'var(--tx)',f:['na-1','na-2','na-3']},
  {n:'DJ Guizin',c:'DJ Guizin',k:'Presskit',tom:'var(--t2)',t:'var(--tx)',f:['dg-2','dg-3','dg-1']},
  {n:'Camila Guollo × Calzedonia',c:'Calzedonia',k:'Editorial',tom:'var(--t1)',t:'var(--tx)',f:['c3-2','c3-1']},
@@ -487,6 +487,9 @@ const F=[
  ['Marcelo Magno','Marcelo Magno Alfaiataria, 2026','0:36','var(--t1)','var(--tx)','mm-3',null,'marcelo-magno','marcelo-magno'],
  ['O que é bom dura muito','@gustavopeq × @stanley1913_brasil, 2026','1:00','var(--t1)','var(--tx)',null,null,'stanley','stanley'],
  ['Nuy Atlântida','2025','1:09','var(--t2)','var(--tx)',null,null,'nuy-atlantida','nuy-atlantida'],
+ ['Calzedonia','Camila Guollo × Calzedonia, 2026','0:54','var(--t1)','var(--tx)',null,null,'calzedonia','calzedonia'],
+ ['Flor Linda','Camila Guollo × Flor Linda, 2026','0:37','var(--t1)','var(--tx)',null,null,'flor-linda','flor-linda'],
+ ['Zest','Aura Experience × Zest, 2026','0:22','var(--t1)','var(--tx)',null,null,'aura-zest','aura-zest'],
  ['Parreiras 155','Veronez Imóveis, 2025','0:48','var(--t1)','var(--tx)',null,null,'veronez-parreiras','veronez-parreiras'],
  ['Malmo','Veronez Imóveis, 2026','0:51','var(--t1)','var(--tx)',null,null,'veronez-malmo','veronez-malmo'],
  ['Retrofit','Veronez Imóveis, 2026','1:17','var(--t1)','var(--tx)',null,null,'veronez-retrofit','veronez-retrofit']
@@ -497,7 +500,7 @@ $('faixas').innerHTML=[0,1,2,3,4].map(i=>{const p=P[i];const l=letras[i];
  return `<button class="faixa" data-story="${i}" style="--tom:${p.tom};--t:${p.t}${i===4?';display:none':''}" ${i===4?'data-m':''}><img src="img/${p.capa||p.f[0]}.jpg" alt="" ${i>2?'loading="lazy"':''}>${l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:''}<span class="faixa__nome">${p.c}</span></button>`}).join('');
 
 $('alvos').innerHTML=P.slice(0,6).map((p,i)=>`<li class="alvo" style="--tom:${p.tom}"><button data-story="${i}" style="display:contents"><i><img src="img/${p.f[0]}.jpg" alt="" style="object-position:${fp(p.f[0])}"></i><span>${p.c}</span></button></li>`).join('');
-const LOC=['marcelo-magno','stanley','places-world','nuy-atlantida'];const vsrc=(f)=>LOC.includes(f[7])?['filmes/'+f[7]+'.mp4','filmes/'+f[7]+'.jpg']:['https://braga-creative-studio.vercel.app/midia/loops/'+f[7]+'.mp4','https://braga-creative-studio.vercel.app/midia/posters/'+f[8]+'.jpg'];
+const LOC=['marcelo-magno','stanley','places-world','nuy-atlantida','calzedonia','flor-linda','aura-zest'];const vsrc=(f)=>LOC.includes(f[7])?['filmes/'+f[7]+'.mp4','filmes/'+f[7]+'.jpg']:['https://braga-creative-studio.vercel.app/midia/loops/'+f[7]+'.mp4','https://braga-creative-studio.vercel.app/midia/posters/'+f[8]+'.jpg'];
 const capa=(f,i)=>f[7]?`<span class="peca__midia"><video src="${vsrc(f)[0]}" poster="${vsrc(f)[1]}" muted loop playsinline preload="none"${f[7].startsWith('veronez')?' style="transform:scale(1.14);transform-origin:50% 100%"':''}></video></span>`:f[5]?`<span class="peca__midia"><img src="img/${f[5]}.jpg" alt="" loading="lazy"></span>`:`<span class="peca__capa"><small>capa do filme atual</small>${f[0]}</span>`;
 const fotos=()=>P.map((p,i)=>`<div class="peca${p.d?' destaque':''}" role="button" tabindex="0" data-post="${i}" data-p="${i}" data-k="0" style="--tom:${p.tom};--t:${p.t}"><span class="peca__midia"><img src="img/${p.f[0]}.jpg" alt="${p.n}" loading="lazy" style="object-position:${fp(p.f[0])}"></span><span class="peca__texto"><b>${p.n}</b><small>${p.k}</small></span>${p.f.length>1?`<button class="passa passa--ant" data-d="-1" aria-label="Foto anterior">‹</button><button class="passa passa--prox" data-d="1" aria-label="Próxima foto">›</button><span class="pontos">${p.f.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<i class="vela"></i></div>`).join('');
 let sw0=null,swOk=0;
@@ -514,12 +517,12 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 const obs=()=>document.querySelectorAll('.peca').forEach(el=>io.observe(el));
 grade();
 const G=[
- ['Camila Guollo',[['Flor Linda','Campanha',0],['Natus Residence','Lifestyle',5],['Calzedonia','Editorial',7]]],
+ ['Camila Guollo',[['Flor Linda','Campanha',0],['Natus Residence','Lifestyle',5],['Calzedonia','Editorial',7],['Calzedonia','Filme'],['Flor Linda','Filme']]],
  ['Marcelo Magno Alfaiataria',[['Ensaio da marca','Fotos',1],['Marcelo Magno','Filme',null,'mm-3']]],
  ['Vivi Jantsch',[['Editorial','Fotos',2],['Latitude Incorp','Lifestyle',8]]],
  ['Wallison Fortes',[['Atleta','Fotos',3]]],
  ['DJ Guizin',[['Presskit','Fotos',6]]],
- ['Aura Experience',[['Evento de bem-estar','Fotos',4]]],
+ ['Aura Experience',[['Evento de bem-estar','Fotos',4],['Zest','Filme']]],
  ['Andre Sanchez × NXT House',[['Fitness','Fotos',9]]],
  ['Pucca',[['Evento de marca','Fotos',10]]],
  ['Wallison & Eduarda',[['Wedding','Fotos',11]]],
@@ -578,7 +581,7 @@ document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.close
 $('poX').onclick=pClose;$('poPrev').onclick=()=>pStep(-1);$('poNext').onclick=()=>pStep(1);
 $('post').addEventListener('click',e=>{if(!e.target.closest('.po__card'))pClose()});
 {let x0=null;$('poM').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});$('poM').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)pStep(dx<0?1:-1);x0=null})}
-const FULL=['marcelo-magno','stanley','places-world','nuy-atlantida'];
+const FULL=['marcelo-magno','stanley','places-world','nuy-atlantida','calzedonia','flor-linda','aura-zest'];
 const CLIPS={'veronez-parreiras':[1,3,4],'veronez-malmo':[1],'veronez-retrofit':[2],'dia-dos-pais':[1,2,3,4]};
 const MID='https://braga-creative-studio.vercel.app/midia/';
 const SOM_ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',SOM_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>';
