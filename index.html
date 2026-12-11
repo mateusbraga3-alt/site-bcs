@@ -285,7 +285,7 @@ html,body{background:var(--papel);color:var(--preto)}
 .passa,:root .passa{background:rgba(255,255,255,.62);color:#101114;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.18);font-weight:500}.passa:hover{background:rgba(255,255,255,.9);color:#101114}
 .passa{width:26px;height:26px;font-size:16px}@media(hover:none),(max-width:900px){.passa{width:22px;height:22px;font-size:13px;top:calc(50% - 11px)}}
 .peca__midia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#101114}
-@media(min-width:901px){.grade.grade--filmes{grid-template-columns:repeat(5,1fr)}}@media(max-width:900px){.grade--filmes .peca.larga{grid-column:auto;aspect-ratio:3/4}}
+@media(min-width:901px){.grade.grade--filmes{grid-template-columns:repeat(6,1fr)}}@media(max-width:900px){.grade--filmes .peca.larga{grid-column:auto;aspect-ratio:3/4}}
 .po,.re{position:fixed;inset:0;z-index:85;background:#0c0d10e6;display:grid;place-items:center;padding:16px}
 .po[hidden],.re[hidden]{display:none}
 .po__card{width:min(480px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--papel);color:var(--preto);border-radius:4px}
@@ -487,12 +487,9 @@ const F=[
  ['Marcelo Magno','Marcelo Magno Alfaiataria, 2026','0:36','var(--t1)','var(--tx)','mm-3',null,'marcelo-magno','marcelo-magno'],
  ['O que é bom dura muito','@gustavopeq × @stanley1913_brasil, 2026','1:00','var(--t1)','var(--tx)',null,null,'stanley','stanley'],
  ['Nuy Atlântida','2025','1:09','var(--t2)','var(--tx)',null,null,'nuy-atlantida','nuy-atlantida'],
- ['Dia dos Pais','Multiimob, 2026','2:33','var(--t2)','var(--tx)',null,1,'dia-dos-pais-h','dia-dos-pais'],
- ['Places World','2025','1:10','var(--t2)','var(--tx)',null,null,'places-world','places-world'],
  ['Parreiras 155','Veronez Imóveis, 2025','0:48','var(--t1)','var(--tx)',null,null,'veronez-parreiras','veronez-parreiras'],
  ['Malmo','Veronez Imóveis, 2026','0:51','var(--t1)','var(--tx)',null,null,'veronez-malmo','veronez-malmo'],
- ['Retrofit','Veronez Imóveis, 2026','1:17','var(--t1)','var(--tx)',null,null,'veronez-retrofit','veronez-retrofit'],
- ['Brava','Veronez Imóveis, 2026','1:00','var(--t1)','var(--tx)',null,null,'veronez-brava','veronez-brava']
+ ['Retrofit','Veronez Imóveis, 2026','1:17','var(--t1)','var(--tx)',null,null,'veronez-retrofit','veronez-retrofit']
 ];
 const $=id=>document.getElementById(id);
 const letras=['B','R','A','G','A'];
@@ -526,11 +523,9 @@ const G=[
  ['Andre Sanchez × NXT House',[['Fitness','Fotos',9]]],
  ['Pucca',[['Evento de marca','Fotos',10]]],
  ['Wallison & Eduarda',[['Wedding','Fotos',11]]],
- ['Veronez Imóveis',[['Parreiras 155','Filme'],['Malmo','Filme'],['Retrofit','Filme'],['Brava','Filme']]],
+ ['Veronez Imóveis',[['Parreiras 155','Filme'],['Malmo','Filme'],['Retrofit','Filme']]],
  ['Gustavo Peq × Stanley',[['O que é bom dura muito','Filme']]],
- ['Places World',[['Places World','Filme']]],
- ['Nuy Atlântida',[['Nuy Atlântida','Filme']]],
- ['Multiimob',[['Dia dos Pais','Filme']]]
+ ['Nuy Atlântida',[['Nuy Atlântida','Filme']]]
 ];
 const imgDe=t=>t[2]!=null?P[t[2]].f[0]:(t[3]||'');
 $('creditos').innerHTML=G.map(([nome,ts],gi)=>{const um=ts.length===1,t0=ts[0];
