@@ -498,7 +498,7 @@ $('faixas').innerHTML=[0,1,2,3,4].map(i=>{const p=P[i];const l=letras[i];
 
 $('alvos').innerHTML=P.slice(0,6).map((p,i)=>`<li class="alvo" style="--tom:${p.tom}"><button data-story="${i}" style="display:contents"><i><img src="img/${p.f[0]}.jpg" alt="" style="object-position:${fp(p.f[0])}"></i><span>${p.c}</span></button></li>`).join('');
 const LOC=['marcelo-magno','stanley','places-world','nuy-atlantida'];const vsrc=(f)=>LOC.includes(f[7])?['filmes/'+f[7]+'.mp4','filmes/'+f[7]+'.jpg']:['https://braga-creative-studio.vercel.app/midia/loops/'+f[7]+'.mp4','https://braga-creative-studio.vercel.app/midia/posters/'+f[8]+'.jpg'];
-const capa=(f,i)=>f[7]?`<span class="peca__midia"><video src="${vsrc(f)[0]}" poster="${vsrc(f)[1]}" muted loop playsinline autoplay preload="metadata"${f[7].startsWith('veronez')?' style="transform:scale(1.14);transform-origin:50% 100%"':''}></video></span>`:f[5]?`<span class="peca__midia"><img src="img/${f[5]}.jpg" alt="" loading="lazy"></span>`:`<span class="peca__capa"><small>capa do filme atual</small>${f[0]}</span>`;
+const capa=(f,i)=>f[7]?`<span class="peca__midia"><video src="${vsrc(f)[0]}" poster="${vsrc(f)[1]}" muted loop playsinline preload="none"${f[7].startsWith('veronez')?' style="transform:scale(1.14);transform-origin:50% 100%"':''}></video></span>`:f[5]?`<span class="peca__midia"><img src="img/${f[5]}.jpg" alt="" loading="lazy"></span>`:`<span class="peca__capa"><small>capa do filme atual</small>${f[0]}</span>`;
 const fotos=()=>P.map((p,i)=>`<div class="peca${p.d?' destaque':''}" role="button" tabindex="0" data-post="${i}" data-p="${i}" data-k="0" style="--tom:${p.tom};--t:${p.t}"><span class="peca__midia"><img src="img/${p.f[0]}.jpg" alt="${p.n}" loading="lazy" style="object-position:${fp(p.f[0])}"></span><span class="peca__texto"><b>${p.n}</b><small>${p.k}</small></span>${p.f.length>1?`<button class="passa passa--ant" data-d="-1" aria-label="Foto anterior">‹</button><button class="passa passa--prox" data-d="1" aria-label="Próxima foto">›</button><span class="pontos">${p.f.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</span>`:''}<i class="vela"></i></div>`).join('');
 let sw0=null,swOk=0;
 document.addEventListener('pointerdown',e=>{const c=e.target.closest('.peca[data-p]');sw0=c?{c,x:e.clientX,y:e.clientY}:null},true);
@@ -611,5 +611,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]
 if(v==='sim'){liga();return}if(v==='nao')return;
 const b=document.createElement('div');b.className='cookies';b.innerHTML='<p>Usamos cookies para entender as visitas e melhorar nossos anúncios.</p><button class="nao">Recusar</button><button class="sim">Aceitar</button>';document.body.appendChild(b);
 b.onclick=e=>{const r=e.target.closest('button');if(!r)return;const s=r.classList.contains('sim')?'sim':'nao';try{localStorage.setItem(K,s)}catch(_){}b.remove();if(s==='sim')liga()}})();
+
+/* filmes: capa parada; prévia só com o mouse em cima (desktop) */
+if(matchMedia('(hover:hover)').matches){const gr=document.getElementById('grade');
+gr.addEventListener('mouseover',e=>{const v=e.target.closest('.peca')?.querySelector('video');if(v&&v.paused){v.preload='auto';v.play().catch(()=>{})}});
+gr.addEventListener('mouseout',e=>{const pc=e.target.closest('.peca');if(!pc||pc.contains(e.relatedTarget))return;const v=pc.querySelector('video');if(v){v.pause();v.currentTime=0;v.load()}});}
 </script>
 </body></html>
