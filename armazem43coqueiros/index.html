@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Novos posts · Armazém 43</title>
+<meta name="claude:search" content="Prévia de posts do Instagram de um restaurante para aprovação: o perfil simulado num celular com os novos posts no topo do grid, cartões de cada post com data, legendas prontas para copiar e um formulário de aprovação foto a foto que gera uma mensagem de WhatsApp. Visual escuro, preto e branco, com as fotos dos pratos dando a cor. Parecido com um calendário de conteúdo ou planejamento de feed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/*
+VOICE: editorial e objetivo (BCS), o mesmo formato das prévias de posts do Marcelo Magno e da Braga.
+IDEA: uma apresentação de lançamento: capa em foto cheia, depois o perfil como a "tela do produto".
+PICTURE: a capa com o prato mais vendido; abaixo, o celular com o feed do Armazém já com os sete novos posts.
+COLOUR and TYPE: preto BCS #080808, branco e cinzas; a cor vem só das fotos. Lexend Deca em títulos e números, Inter no texto.
+LAYOUT: barra flutuante translúcida; capa com título embaixo; títulos centrais; cartões com data; legendas numeradas; aprovação.
+*/
+:root{color-scheme:dark;--preto:#080808;--sup:#121212;--linha:#262626;--linha2:rgba(255,255,255,.14);--branco:#fff;--cinza:#9a9a9a;--faixa:#bdbdbd;--disp:"Lexend Deca",Inter,system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--preto);color:var(--branco);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.nav{position:fixed;top:16px;left:0;right:0;z-index:40}
+.nav .wrap{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font:500 15px/1 var(--disp);white-space:nowrap}
+.brand img{height:22px;width:auto}
+.glass{background:rgba(8,8,8,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--linha2);border-radius:10px}
+.links{display:flex;gap:4px;padding:5px}
+.links a{padding:8px 14px;border-radius:7px;font-size:15px;color:#e6e6e6}
+.links a:hover{background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font-weight:500;font-size:15px;border:1px solid transparent;white-space:nowrap}
+.btn.solid{background:#fff;color:var(--preto)}
+.btn.solid:hover{background:#e8e8e8}
+.btn.ghost{background:rgba(8,8,8,.55);border-color:var(--linha2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.ghost:hover{border-color:#fff}
+@media(max-width:760px){.links{display:none}.brand span{display:none}}
+.hero{position:relative;min-height:max(600px,100svh);display:flex;align-items:flex-end;background:#111 url(/armazem43coqueiros/img/hero.jpg) 50% 50%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.15) 30%,rgba(8,8,8,.8))}
+.hero .wrap{position:relative;width:100%;padding-bottom:clamp(28px,5vw,56px)}
+.hero .copy{max-width:520px}
+.eyebrow{font:500 12px/1.2 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faixa)}
+.hero h1{font:500 clamp(40px,5.2vw,68px)/1.02 var(--disp);letter-spacing:-.03em;margin:14px 0 10px;max-width:14ch}
+.hero p{margin:0 0 26px;color:#e0e0e0;font-size:17px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.hero{background-image:url(/armazem43coqueiros/img/hero-m.jpg);background-position:50% 30%}}
+section.band{padding:clamp(72px,10vw,136px) 0 0}
+.lead{text-align:center;font:400 clamp(28px,3.6vw,44px)/1.12 var(--disp);letter-spacing:-.025em;margin:0 auto;max-width:30ch;text-wrap:balance}
+.lead em{font-style:normal;color:#7d7d7d}
+.leadsub{text-align:center;color:var(--cinza);margin:16px auto 0;max-width:60ch}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 44px}
+.chip{display:flex;gap:8px;align-items:center;font-size:14px;color:#d8d8d8;border:1px solid var(--linha);border-radius:999px;padding:6px 14px}
+.chip i{width:8px;height:8px;border-radius:50%;background:#fff}
+.chip i.o{background:#555}
+.stage{border:1px solid var(--linha);border-radius:14px;background:var(--sup);padding:clamp(20px,4vw,48px) 12px;display:flex;justify-content:center}
+.phone{background:#000;border-radius:44px;padding:11px;border:1px solid #333;max-width:390px;width:100%}
+.screen{background:#fff;color:#000;border-radius:34px;overflow:hidden;height:min(780px,80vh);display:flex;flex-direction:column;font-family:Inter,-apple-system,system-ui,sans-serif}
+.sbar{display:flex;justify-content:space-between;padding:12px 26px 4px;font-size:14px;font-weight:600}
+.igtop{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 10px;font-weight:700;font-size:18px}
+.igtop svg{width:24px;height:24px}
+.scrollarea{overflow-y:auto;flex:1;scrollbar-width:none}
+.scrollarea::-webkit-scrollbar{display:none}
+.prof{display:flex;gap:18px;align-items:center;padding:4px 16px}
+.prof img{width:84px;height:84px;border-radius:50%;border:1px solid #ddd}
+.stats{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:13px;line-height:1.25}
+.stats b{display:block;font-size:16px}
+.bio{padding:10px 16px 4px;font-size:13.5px;line-height:1.35}
+.bio b{display:block}
+.bio .lk{color:#00376b;font-weight:600}
+.btns{display:flex;gap:6px;padding:10px 16px}
+.btns span{flex:1;background:#efefef;border-radius:8px;text-align:center;font-weight:600;font-size:13.5px;padding:7px 0}
+.btns span.blue{background:#0095f6;color:#fff}
+.hl{display:flex;gap:16px;padding:8px 16px 14px;overflow-x:auto;scrollbar-width:none}
+.hl div{text-align:center;font-size:12px;flex:none}
+.hl img{width:62px;height:62px;border-radius:50%;border:1px solid #ddd;padding:2px;display:block;margin-bottom:4px}
+.tabs{display:flex;border-top:1px solid #dbdbdb}
+.tabs span{flex:1;display:grid;place-items:center;padding:9px 0;color:#8e8e8e}
+.tabs span.on{color:#000;border-bottom:1.5px solid #000}
+.tabs svg{width:22px;height:22px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.tile{position:relative;aspect-ratio:3/4;background:#eee;border:0;padding:0;overflow:hidden;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.tile:hover img{transform:scale(1.04)}
+.tile .ic{position:absolute;top:6px;right:6px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.tile.new::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--preto);pointer-events:none}
+.tile .tag{position:absolute;left:6px;bottom:6px;background:var(--preto);color:#fff;font:500 11px var(--disp);padding:3px 8px;border-radius:999px}
+.older{padding:14px;text-align:center;color:#8e8e8e;font-size:12px}
+.igbot{display:flex;justify-content:space-around;padding:10px 0 16px;border-top:1px solid #efefef}
+.igbot svg{width:24px;height:24px}
+.cal{margin-top:44px;border-top:1px solid var(--linha)}
+.cal div{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:20px;padding:16px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.cal b{font:400 17px var(--disp)}
+.cal span{color:var(--cinza);font-size:14px;white-space:nowrap}
+@media(max-width:600px){.cal div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--sup);border:1px solid var(--linha);border-radius:12px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:border-color .2s}
+.card:hover{border-color:#fff}
+.card .ph{aspect-ratio:4/5;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.03)}
+.card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{margin:0;font:400 23px/1.15 var(--disp);letter-spacing:-.02em}
+.card .cap{color:#bdbdbd;font-size:15px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .more{margin-top:auto;font-size:14px;color:#fff;display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--linha)}
+.card.last{justify-content:center;padding:28px;gap:14px}
+.card.last h3{font-size:21px}
+.card.last p{margin:0;color:#bdbdbd;font-size:15px}
+.caps{margin-top:44px;border-top:1px solid var(--linha)}
+.crow{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:24px;padding:28px 0;border-bottom:1px solid var(--linha);align-items:start}
+.crow .num{font:300 46px/1 var(--disp);color:#5c5c5c;letter-spacing:-.03em}
+.crow h3{margin:0 0 4px;font:500 18px/1.3 var(--disp)}
+.crow .dt{color:var(--cinza);font-size:14px;margin:0 0 10px}
+.crow p{margin:0 0 10px;color:#d6d6d6;max-width:70ch;white-space:pre-line}
+.crow .tg{color:var(--cinza);font-size:14px}
+.crow .ob{margin-top:10px;font-size:14px;color:#e6e6e6;border-left:2px solid #fff;padding-left:10px}
+@media(max-width:700px){.crow{grid-template-columns:minmax(0,1fr)}.crow .num{font-size:34px}}
+footer{margin-top:clamp(72px,10vw,136px);border-top:1px solid var(--linha);padding:32px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--cinza);font-size:14px}
+.apv{margin-top:44px;display:grid;gap:20px}
+.apost{border:1px solid var(--linha);border-radius:12px;background:var(--sup);padding:clamp(16px,3vw,28px)}
+.apost h3{margin:0 0 4px;font:400 22px/1.2 var(--disp)}
+.apost .meta{color:var(--cinza);font-size:14px;margin:0 0 18px}
+.aph{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.aitem img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--linha)}
+.seg{display:flex;gap:6px;margin-top:8px}
+.seg button{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--linha2);background:transparent;font-size:14px}
+.seg button:hover{border-color:#fff}
+.seg button.ok{background:#fff;color:var(--preto);border-color:#fff}
+.seg button.adj{background:#3a3a3a;border-color:#8a8a8a}
+.aitem textarea{display:none;width:100%;margin-top:8px;min-height:64px;resize:vertical;background:var(--preto);color:#fff;border:1px solid var(--linha2);border-radius:8px;padding:10px;font:16px/1.4 Inter,sans-serif}
+.aitem.isadj textarea{display:block}
+.acap{margin-top:22px;padding-top:18px;border-top:1px solid var(--linha);max-width:720px}
+.acap p{margin:4px 0 0;color:#d6d6d6;white-space:pre-line}
+.alab{font-size:13px;color:var(--cinza)}
+.abar{position:sticky;bottom:16px;margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 16px}
+.abar .prog{font-size:15px}
+.abar .hint{font-size:13px;color:var(--cinza)}
+.modal{position:fixed;inset:0;background:rgba(8,8,8,.88);display:none;align-items:center;justify-content:center;z-index:60;padding:24px 72px;overscroll-behavior:contain}
+.modal.open{display:flex}
+.post{--h:min(88vh,860px);background:#fff;color:#000;font-family:Inter,-apple-system,system-ui,sans-serif;display:flex;height:var(--h);max-width:100%;border-radius:8px;overflow:hidden}
+.topbar{display:none}
+.media{position:relative;background:#000;height:100%;aspect-ratio:4/5;flex:none;max-width:calc(100vw - 144px - 360px)}
+.track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;user-select:none;-webkit-user-drag:none}
+.navb{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#000;display:grid;place-items:center;font-size:20px;line-height:1}
+.navb.p{left:12px}.navb.nx{right:12px}
+.navb[hidden]{display:none}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots button.on{background:#0095f6}
+.info{width:380px;flex:none;display:flex;flex-direction:column;min-height:0;border-left:1px solid #efefef}
+.ph1{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #efefef;font-size:14px}
+.ph1 img{width:32px;height:32px;border-radius:50%}
+.ph1 b{font-weight:600}
+.ph1 .x{margin-left:auto;border:0;background:none;width:40px;height:40px;font-size:26px;line-height:1}
+.capbox{padding:16px 16px 8px;overflow-y:auto;flex:1;font-size:14.5px;line-height:1.5;overscroll-behavior:contain}
+.capbox .row{display:flex;gap:10px}
+.capbox .row img{width:32px;height:32px;border-radius:50%;flex:none}
+.capbox p{margin:0 0 12px;white-space:pre-line}
+.capbox .h{color:#00376b}
+.capbox .when{color:#737373;font-size:12px}
+.icons{display:flex;gap:16px;padding:10px 14px 4px;border-top:1px solid #efefef}
+.icons svg{width:24px;height:24px}
+.icons .sv{margin-left:auto}
+.foot{padding:4px 14px 14px}
+.foot .d{color:#737373;font-size:12px}
+.cpy{margin-top:10px;width:100%;border:1px solid #080808;background:#080808;color:#fff;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:600;min-height:44px}
+.pnav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,8,8,.6);color:#fff;font-size:22px;display:grid;place-items:center;z-index:61}
+.pnav.l{left:16px}.pnav.r{right:16px}
+.pnav[hidden]{display:none}
+.post :focus-visible{outline-color:#080808}
+.pill{display:inline-block;background:#080808;color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;margin-left:6px}
+@media(max-width:1000px){.modal{padding:16px 64px}.info{width:320px}.media{max-width:calc(100vw - 128px - 320px)}}
+@media(max-width:760px){
+ .modal{padding:0;align-items:stretch;background:#fff}
+ .post{--h:auto;height:100%;width:100%;flex-direction:column;border-radius:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .topbar{display:flex;align-items:center;position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #efefef;height:52px;padding:0 6px;flex:none}
+ .topbar button{border:0;background:none;width:44px;height:44px;font-size:26px;line-height:1}
+ .topbar span{flex:1;text-align:center;font-weight:600;font-size:16px;margin-right:44px}
+ .info{display:contents}
+ .ph1{order:1;border-bottom:0}.ph1 .x{display:none}
+ .media{order:2;width:100%;max-width:none;height:auto;aspect-ratio:4/5}
+ .icons{order:3;border-top:0}
+ .capbox{order:4;overflow:visible;flex:none;padding:6px 14px 4px}
+ .capbox .row>img{display:none}
+ .foot{order:5;padding-bottom:28px}
+ .pnav{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Seções">
+  <div class="wrap">
+    <a class="brand glass" href="#topo" style="padding:11px 16px"><img src="/armazem43coqueiros/bcs-logo-branco.svg" alt="BCS"><span>Braga Creative Studio</span></a>
+    <div class="links glass"><a href="#feed">Feed</a><a href="#calendario">Calendário</a><a href="#posts">Posts</a><a href="#legendas">Legendas</a><a href="#aprovar">Aprovar</a></div>
+    <a class="btn solid" href="#feed">Ver o feed</a>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div class="copy">
+      <div class="eyebrow">Armazém &amp; Café 43 · Instagram</div>
+      <h1>Um mês de posts, a partir de amanhã</h1>
+      <p>Cinco posts de 10 de dezembro a 5 de janeiro, um por semana às 10h, meia hora antes de abrir o almoço. Fotos da sessão de dezembro, legendas prontas e o feed como vai ficar.</p>
+      <div class="cta"><a class="btn solid" href="#feed">Ver o feed</a><a class="btn ghost" href="#aprovar">Aprovar os posts</a></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="feed">
+  <div class="wrap">
+    <h2 class="lead">O perfil do Armazém com <em>os cinco novos posts</em> no topo do feed.</h2>
+    <p class="leadsub">Hoje o perfil fala de café e doces, e o almoço quase não aparece. O plano coloca o almoço no centro. Toque em qualquer post do celular para abrir como ele fica publicado.</p>
+    <div class="chips"><span class="chip"><i></i>Novo post</span><span class="chip"><i class="o"></i>Já publicado</span></div>
+    <div class="stage">
+      <div class="phone" aria-label="Simulação do perfil no Instagram">
+        <div class="screen">
+          <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="igtop"><span>armazem43coqueiros</span><span style="display:flex;gap:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+          <div class="scrollarea">
+            <div class="prof"><img src="/armazem43coqueiros/img/avatar.jpg" alt=""><div class="stats"><div><b>2.216</b>seguidores</div><div><b>80</b>seguindo</div></div></div>
+            <div class="bio"><b>Armazém e Café 43 Coqueiros</b>🥖 ☕️ Padaria e cafeteria<br>🍽️ Almoço de segunda a sábado<br>📍 Av Desembargador Pedro Silva, 2044<br>⏰ Aberto todos os dias das 7:30h às 19:30h<br><span class="lk">armazemecafe43.com.br</span></div>
+            <div class="btns"><span class="blue">Seguir</span><span>Mensagem</span><span>Contato</span></div>
+            <div class="hl" id="hl"></div>
+            <div class="tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 19c1-3 9-3 10 0"/></svg></span></div>
+            <div class="grid" id="grid"></div>
+            <div class="older">+ posts anteriores</div>
+          </div>
+          <div class="igbot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><img src="/armazem43coqueiros/img/avatar.jpg" alt="" style="width:26px;height:26px;border-radius:50%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="calendario">
+  <div class="wrap">
+    <h2 class="lead">Um post por semana, <em>às 10h, antes do almoço.</em></h2>
+    <p class="leadsub">O primeiro sai já nesta quinta, com o cardápio do almoço. Depois vêm o panetone, ainda a tempo das encomendas de Natal, e um post por terça. Quando este mês terminar, montamos o próximo.</p>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<section class="band" id="posts">
+  <div class="wrap">
+    <h2 class="lead">Almoço, Natal e equipe, <em>na ordem de publicação.</em></h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" id="legendas">
+  <div class="wrap">
+    <h2 class="lead">As legendas, <em>prontas para publicar.</em></h2>
+    <div class="caps" id="caps"></div>
+  </div>
+</section>
+
+<section class="band" id="aprovar">
+  <div class="wrap">
+    <h2 class="lead">Aprove cada foto e cada legenda, <em>ou diga o que ajustar.</em></h2>
+    <p class="leadsub">Quando terminar, toque em Enviar aprovação. A mensagem abre pronta no WhatsApp da Braga Creative Studio.</p>
+    <div class="apv" id="apv"></div>
+    <div class="abar glass"><div><div class="prog" id="prog"></div><div class="hint" id="hint">Suas respostas ficam salvas neste aparelho até você enviar.</div></div><a class="btn solid" id="wa" href="#" target="_blank" rel="noopener">Enviar aprovação</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span style="display:flex;gap:12px;align-items:center"><img src="/armazem43coqueiros/bcs-logo-branco.svg" alt="BCS" style="height:20px">Braga Creative Studio</span><span>Prévia para o Armazém &amp; Café 43. Fotos em versão reduzida; na publicação vão as versões 4:5 em alta.</span></div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Post completo">
+  <button class="pnav l" id="pprev" aria-label="Post anterior">‹</button>
+  <div class="post" id="post">
+    <div class="topbar"><button id="back" aria-label="Voltar">‹</button><span>Publicação</span></div>
+    <div class="media"><div class="track" id="track"></div><button class="navb p" id="prev" aria-label="Foto anterior">‹</button><button class="navb nx" id="next" aria-label="Próxima foto">›</button><div class="dots" id="dots"></div></div>
+    <div class="info">
+      <div class="ph1"><img src="/armazem43coqueiros/img/avatar.jpg" alt=""><b>armazem43coqueiros</b><span id="pill"></span><button class="x" id="close" aria-label="Fechar">×</button></div>
+      <div class="capbox" id="capbox"></div>
+      <div class="icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-3.2-6.4L21 4l-1 4.5A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m21 3-9 9M21 3l-6 18-3-9-9-3z"/></svg><svg class="sv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div>
+      <div class="foot"><div class="d" id="when"></div><button class="cpy" id="copy" hidden>Copiar legenda</button></div>
+    </div>
+  </div>
+  <button class="pnav r" id="pnext" aria-label="Próximo post">›</button>
+</div>
+
+<script>
+{
+const NOVOS=[{"n": 1, "d": "Quinta, 10 de dezembro · 10h", "t": "O cardápio do almoço", "imgs": ["p02_01", "p02_02", "p02_03", "p02_04", "p02_05", "p02_06", "p02_07"], "cap": "O almoço do 43, de segunda a sábado, das 10h30 às 15h.\nBisteca ao barbecue, bife, frango grelhado, peixe grelhado, peixe à milanesa, risoto e massa: arraste para ver todos.\nNo salão ou pelo iFood: Armazém 43 - Almoço Executivo. 🍽️", "tags": "#almocoexecutivo #coqueiros #florianopolis #armazem43", "obs": ""}, {"n": 2, "d": "Terça, 15 de dezembro · 10h", "t": "Panetone de Natal", "imgs": ["p01_01", "p01_02", "p01_03", "p01_04", "p01_05"], "cap": "Panetone da casa, com cobertura de chocolate e recheio cremoso até o meio. 🎄\nEncomende pelo WhatsApp (48) 98813-5505 ou retire no balcão.", "tags": "#armazem43 #coqueiros #florianopolis #panetone", "obs": "Confirmar preço e prazo de encomenda antes de postar."}, {"n": 3, "d": "Terça, 22 de dezembro · 10h", "t": "Carne Bovina, a mais pedida", "imgs": ["p04_01"], "cap": "O mais pedido da casa: bife grelhado, ovo, arroz, fritas, farofa e salada.\nTodo dia, das 10h30 às 15h, no salão ou pelo iFood. 🥩", "tags": "#almocoexecutivo #coqueiros #florianopolis #armazem43", "obs": ""}, {"n": 4, "d": "Terça, 29 de dezembro · 10h", "t": "Quem prepara e entrega", "imgs": ["p03_01", "p03_02", "p03_03"], "cap": "Cada pedido sai daqui, montado com cuidado pela equipe do 43.\nObrigado por estar com a gente em 2026.", "tags": "#armazem43 #coqueiros #florianopolis", "obs": "Confirmar o nome do atendente, se ele topa aparecer, e o horário de fim de ano."}, {"n": 5, "d": "Terça, 5 de janeiro · 10h", "t": "Peixes para o verão", "imgs": ["p05_01", "p05_02", "p05_03", "p05_04"], "cap": "Para os dias quentes: peixe grelhado com limão ou peixe à milanesa, com arroz, fritas, farofa e salada.\nPeça pelo iFood (Armazém 43 - Almoço Executivo) ou venha almoçar com a gente.", "tags": "#almocoexecutivo #coqueiros #florianopolis #armazem43", "obs": ""}];
+const ANTIGOS=[
+ ['c2911','reel','29 de novembro'],['c0711','reel','7 de novembro'],['c0411','reel','4 de novembro'],
+ ['c3110','foto','31 de outubro']
+];
+const HL=[['h_clientes','Clientes'],['h_almoco','Almoço'],['h_localizacao','Localização']];
+const src=k=>'/armazem43coqueiros/img/'+k+'.jpg';
+const pad=n=>String(n).padStart(2,'0');
+const TOT=pad(NOVOS.length);
+const kind=p=>p.imgs.length>1?'Carrossel · '+p.imgs.length+' fotos':'Foto única';
+const icCar='<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>';
+const icReel='<svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm5 6v6l5-3z"/></svg>';
+const fullCap=p=>`${p.cap}\n\n${p.tags}`;
+
+const items=[...NOVOS].reverse().map(p=>({novo:true,p})).concat(ANTIGOS.map(a=>({novo:false,a})));
+document.getElementById('hl').innerHTML=HL.map(([k,l])=>`<div><img src="${src(k)}" alt="">${l}</div>`).join('');
+document.getElementById('grid').innerHTML=items.map((it,i)=>{
+  if(it.novo){const p=it.p;return `<button class="tile new" data-i="${i}" aria-label="Novo post ${p.n}: ${p.t}"><img src="${src(p.imgs[0])}" alt="">${p.imgs.length>1?icCar:''}<span class="tag">Novo ${pad(p.n)}</span></button>`}
+  const [k,tp,d]=it.a;return `<button class="tile" data-i="${i}" aria-label="Post publicado em ${d}"><img src="${src(k)}" alt="">${tp==='carrossel'?icCar:tp==='reel'?icReel:''}</button>`
+}).join('');
+document.getElementById('cal').innerHTML=NOVOS.map(p=>`<div><span>${p.d}</span><b>${pad(p.n)} · ${p.t}</b><span>${kind(p)}</span></div>`).join('');
+document.getElementById('cards').innerHTML=NOVOS.map(p=>`<button class="card" data-n="${p.n}"><div class="ph"><img src="${src(p.imgs[0])}" alt=""></div><div class="body"><span class="eyebrow">${p.d.split(' · ')[0]} · ${kind(p)}</span><h3>${p.t}</h3><p class="cap">${p.cap}</p><span class="more">Ver post completo<span aria-hidden="true">→</span></span></div></button>`).join('')
+ +`<div class="card last"><span class="eyebrow">Próximo mês</span><h3>Montado no fim deste</h3><p>Risotos, frango grelhado e bisteca já têm foto e ficam guardados. Os pratos do dia (mostarda, carne de panela, parmegiana, madeira, strogonoff e lasanha) entram quando forem fotografados.</p></div>`;
+document.getElementById('caps').innerHTML=NOVOS.map(p=>`<div class="crow"><div class="num">${pad(p.n)}</div><div><h3>${p.t}</h3><div class="dt">${p.d}</div><p>${p.cap}</p><div class="tg">${p.tags}</div>${p.obs?`<div class="ob">${p.obs}</div>`:''}</div><button class="btn ghost" data-copy="${p.n}">Copiar</button></div>`).join('');
+
+const modal=document.getElementById('modal'),postEl=document.getElementById('post'),track=document.getElementById('track'),dots=document.getElementById('dots'),prev=document.getElementById('prev'),next=document.getElementById('next'),copyBtn=document.getElementById('copy'),pprev=document.getElementById('pprev'),pnext=document.getElementById('pnext');
+let n=0,idx=0,cur=null,lastFocus=null,seq=null,seqI=0;
+function upd(){idx=Math.min(n-1,Math.max(0,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===idx));prev.hidden=idx<=0;next.hidden=idx>=n-1}
+function goTo(i){i=Math.max(0,Math.min(n-1,i));track.scrollTo({left:i*track.clientWidth,behavior:'smooth'})}
+let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(upd,60)},{passive:true});
+function open(imgs,html,when,pill,p){
+  if(!modal.classList.contains('open'))lastFocus=document.activeElement;
+  cur=p;n=imgs.length;idx=0;
+  track.innerHTML=imgs.map((k,i)=>`<img src="${src(k)}" alt="Foto ${i+1} de ${imgs.length}" draggable="false">`).join('');
+  dots.innerHTML=n>1?imgs.map((_,i)=>`<button aria-label="Ir para a foto ${i+1}" data-i="${i}"></button>`).join(''):'';
+  document.getElementById('capbox').innerHTML=html;
+  document.getElementById('when').textContent=when;
+  document.getElementById('pill').innerHTML=pill;
+  copyBtn.hidden=!p;copyBtn.textContent='Copiar legenda';
+  pprev.hidden=!seq||seqI<=0;pnext.hidden=!seq||seqI>=seq.length-1;
+  modal.classList.add('open');document.body.style.overflow='hidden';
+  track.scrollLeft=0;postEl.scrollTop=0;document.getElementById('capbox').scrollTop=0;upd();
+  (matchMedia('(max-width:760px)').matches?document.getElementById('back'):document.getElementById('close')).focus({preventScroll:true});
+}
+function openNovo(p){
+  seq=NOVOS;seqI=NOVOS.indexOf(p);
+  const tags=p.tags.split(' ').map(t=>`<span class="h">${t}</span>`).join(' ');
+  open(p.imgs,`<div class="row"><img src="/armazem43coqueiros/img/avatar.jpg" alt=""><div><p><b>armazem43coqueiros</b> ${p.cap}</p><p>${tags}</p><span class="when">Post ${pad(p.n)} de ${TOT} · ${p.imgs.length>1?p.imgs.length+' fotos, arraste para o lado':'foto única'}</span></div></div>`,'Prévia: publicar '+p.d.toLowerCase(),'<span class="pill">Novo</span>',p);
+}
+function openAntigo([k,tp,d]){
+  seq=null;
+  open([k],`<p class="when">Post já publicado no perfil (${tp}). Aqui aparece só a capa, como referência do feed.</p>`,'Publicado em '+d,'',null);
+}
+async function copy(p,btn,ok){try{await navigator.clipboard.writeText(fullCap(p));btn.textContent=ok}catch(err){btn.textContent='Não foi possível copiar'}}
+document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const it=items[+b.dataset.i];it.novo?openNovo(it.p):openAntigo(it.a)});
+document.getElementById('cards').addEventListener('click',e=>{const b=e.target.closest('button.card');if(b)openNovo(NOVOS.find(p=>p.n==b.dataset.n))});
+document.getElementById('caps').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(NOVOS.find(p=>p.n==b.dataset.copy),b,'Copiada')});
+function close(){modal.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus({preventScroll:true})}
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('back').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+prev.addEventListener('click',()=>goTo(idx-1));next.addEventListener('click',()=>goTo(idx+1));
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)});
+pprev.addEventListener('click',()=>{if(seq&&seqI>0)openNovo(seq[seqI-1])});
+pnext.addEventListener('click',()=>{if(seq&&seqI<seq.length-1)openNovo(seq[seqI+1])});
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')goTo(idx+1);if(e.key==='ArrowLeft')goTo(idx-1)});
+copyBtn.addEventListener('click',()=>{if(cur)copy(cur,copyBtn,'Legenda copiada')});
+const WA='5551993746718';
+const KEY='a43-aprovacao-v1';
+let A={};try{A=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){A={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const itemsOf=p=>p.imgs.map((k,i)=>({id:p.n+'-f'+(i+1),label:'Foto '+(i+1),img:k})).concat([{id:p.n+'-leg',label:'Legenda'}]);
+const total=NOVOS.reduce((a,p)=>a+itemsOf(p).length,0);
+const seg=id=>`<div class="seg"><button data-id="${id}" data-v="ok">Aprovar</button><button data-id="${id}" data-v="adj">Ajustar</button></div><textarea data-id="${id}" placeholder="O que mudar?"></textarea>`;
+document.getElementById('apv').innerHTML=NOVOS.map(p=>{const it=itemsOf(p);return `<div class="apost"><h3>Post ${pad(p.n)} · ${p.t}</h3><p class="meta">${p.d} · ${kind(p)}</p><div class="aph">${it.filter(x=>x.img).map(x=>`<div class="aitem" data-item="${x.id}"><img src="${src(x.img)}" alt="${x.label} do post ${p.n}"><div class="alab" style="margin-top:6px">${x.label}</div>${seg(x.id)}</div>`).join('')}</div><div class="acap aitem" data-item="${p.n}-leg"><div class="alab">Legenda</div><p>${p.cap}</p>${seg(p.n+'-leg')}</div></div>`}).join('');
+function paint(){
+  document.querySelectorAll('.aitem').forEach(el=>{const a=A[el.dataset.item];el.classList.toggle('isadj',!!a&&a.v==='adj');el.querySelectorAll('.seg button').forEach(b=>b.className=a&&a.v===b.dataset.v?b.dataset.v:'');const t=el.querySelector('textarea');if(a&&document.activeElement!==t)t.value=a.c||''});
+  const done=Object.keys(A).length;document.getElementById('prog').textContent=done+' de '+total+' itens revisados';
+  const lines=['Aprovação dos posts · Armazém 43',''];
+  NOVOS.forEach(p=>{lines.push('Post '+pad(p.n)+' · '+p.t);itemsOf(p).forEach(x=>{const a=A[x.id];lines.push('- '+x.label+': '+(!a?'sem resposta':a.v==='ok'?'aprovada':'ajustar'+(a.c?' ('+a.c.trim()+')':'')))});lines.push('')});
+  document.getElementById('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n').trim());
+}
+document.getElementById('apv').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const id=b.dataset.id;A[id]={v:b.dataset.v,c:(A[id]&&A[id].c)||''};save();paint();if(b.dataset.v==='adj')document.querySelector(`textarea[data-id="${id}"]`).focus()});
+document.getElementById('apv').addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;const id=t.dataset.id;A[id]={v:'adj',c:t.value};save();paint()});
+document.getElementById('wa').addEventListener('click',()=>{const left=total-Object.keys(A).length;document.getElementById('hint').textContent=left?left+' itens sem resposta foram enviados como "sem resposta".':'Tudo revisado. Obrigado!'});
+paint();
+const sa=document.querySelector('.scrollarea'),gr=document.getElementById('grid');
+requestAnimationFrame(()=>{sa.scrollTop=Math.max(0,gr.offsetTop-sa.offsetTop-44)});
+}
+</script>
+</body>
+</html>

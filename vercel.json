@@ -39,6 +39,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/armazem43coqueiros/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/armazem43coqueiros",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -70,6 +88,26 @@
     {
       "source": "/MarceloMagno",
       "destination": "/marcelo-magno/",
+      "permanent": false
+    },
+    {
+      "source": "/armazem43",
+      "destination": "/armazem43coqueiros",
+      "permanent": false
+    },
+    {
+      "source": "/armazem43/",
+      "destination": "/armazem43coqueiros",
+      "permanent": false
+    },
+    {
+      "source": "/Armazem43coqueiros",
+      "destination": "/armazem43coqueiros",
+      "permanent": false
+    },
+    {
+      "source": "/armazem-43",
+      "destination": "/armazem43coqueiros",
       "permanent": false
     }
   ],
