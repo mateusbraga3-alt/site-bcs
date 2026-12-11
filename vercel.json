@@ -39,6 +39,15 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/armazem43coqueiros/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -71,16 +80,44 @@
       "source": "/MarceloMagno",
       "destination": "/marcelo-magno/",
       "permanent": false
+    },
+    {
+      "source": "/armazem43coqueiros",
+      "destination": "/armazem43coqueiros/",
+      "permanent": false
+    },
+    {
+      "source": "/armazem43",
+      "destination": "/armazem43coqueiros/",
+      "permanent": false
+    },
+    {
+      "source": "/armazem43/",
+      "destination": "/armazem43coqueiros/",
+      "permanent": false
+    },
+    {
+      "source": "/Armazem43",
+      "destination": "/armazem43coqueiros/",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/marcelo-magno/",
-      "destination": "https://app-posts-marcelo-magno.vercel.app/"
+      "destination": "https://armazem43-acompanhamento.vercel.app/marcelo-magno/"
     },
     {
       "source": "/marcelo-magno/:path*",
-      "destination": "https://app-posts-marcelo-magno.vercel.app/:path*"
+      "destination": "https://armazem43-acompanhamento.vercel.app/marcelo-magno/:path*"
+    },
+    {
+      "source": "/armazem43coqueiros/",
+      "destination": "https://armazem43-acompanhamento.vercel.app/armazem43coqueiros/"
+    },
+    {
+      "source": "/armazem43coqueiros/:path*",
+      "destination": "https://armazem43-acompanhamento.vercel.app/armazem43coqueiros/:path*"
     }
   ]
 }
