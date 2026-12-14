@@ -108,12 +108,20 @@
       "destination": "https://armazem43-acompanhamento.vercel.app/marcelo-magno/"
     },
     {
+      "source": "/marcelo-magno/:path(.+)/",
+      "destination": "https://armazem43-acompanhamento.vercel.app/marcelo-magno/:path/"
+    },
+    {
       "source": "/marcelo-magno/:path*",
       "destination": "https://armazem43-acompanhamento.vercel.app/marcelo-magno/:path*"
     },
     {
       "source": "/armazem43coqueiros/",
       "destination": "https://armazem43-acompanhamento.vercel.app/armazem43coqueiros/"
+    },
+    {
+      "source": "/armazem43coqueiros/:path(.+)/",
+      "destination": "https://armazem43-acompanhamento.vercel.app/armazem43coqueiros/:path/"
     },
     {
       "source": "/armazem43coqueiros/:path*",
