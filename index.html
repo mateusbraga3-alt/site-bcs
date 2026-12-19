@@ -500,9 +500,11 @@ const F=[
 ];
 const $=id=>document.getElementById(id);
 const letras=['B','R','A','G','A'];
-const FX=[0,1,2,3,4];
-$('faixas').innerHTML=FX.map(i=>{const f=F[i];const l=letras[i];const n='filmes/'+f[7];
- return `<button class="faixa faixa--filme" data-filme="${i}" style="--tom:${f[3]};--t:${f[4]}${i===4?';display:none':''}" ${i===4?'data-m':''} aria-label="Assistir ao filme ${f[0]}"><video src="${n}.mp4?v=3" poster="${n}.jpg?v=3" muted loop playsinline autoplay preload="${i>2?'metadata':'auto'}"></video>${l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:''}<span class="faixa__nome"><i class="faixa__play" aria-hidden="true"></i>${f[0]}</span></button>`}).join('');
+const FX=[['f',0],['p',1,'35%'],['f',1],['p',2,'38%'],['f',3]];
+$('faixas').innerHTML=FX.map(([t,j,fy],i)=>{const l=letras[i];const sv=l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:'';const m=i===4?';display:none':'',dm=i===4?'data-m':'';
+ if(t==='p'){const p=P[j];return `<button class="faixa" data-story="${j}" style="--tom:${p.tom};--t:${p.t}${m}" ${dm}><img src="img/${p.capa||p.f[0]}.jpg" alt="${p.c}, foto de Braga Creative Studio" style="--fy:${fy}">${sv}<span class="faixa__nome">${p.c}</span></button>`}
+ const f=F[j],n='filmes/'+f[7];
+ return `<button class="faixa faixa--filme" data-filme="${j}" style="--tom:${f[3]};--t:${f[4]}${m}" ${dm} aria-label="Assistir ao filme ${f[0]}"><video src="${n}.mp4?v=3" poster="${n}.jpg?v=3" muted loop playsinline autoplay preload="${i>2?'metadata':'auto'}"></video>${sv}<span class="faixa__nome"><i class="faixa__play" aria-hidden="true"></i>${f[0]}</span></button>`}).join('');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.faixa video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 
 $('alvos').innerHTML=P.slice(0,6).map((p,i)=>`<li class="alvo" style="--tom:${p.tom}"><button data-story="${i}" style="display:contents"><i><img src="img/${p.f[0]}.jpg" alt="${p.c}, foto de Braga Creative Studio" style="object-position:${fp(p.f[0])}"></i><span>${p.c}</span></button></li>`).join('');
