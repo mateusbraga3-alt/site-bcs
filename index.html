@@ -358,6 +358,8 @@ html,body{background:var(--papel);color:var(--preto)}
 }
 .grade--filmes .peca:hover .peca__midia{clip-path:none}.grade--filmes .peca__midia video{transition:none}
 @media(max-width:900px){.grade.grade--filmes{grid-template-columns:repeat(3,1fr)}}
+.faixa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .9s var(--pousa)}@media(hover:hover){.faixa:hover video{transform:scale(1.03)}}
+.faixa__play{width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;margin-right:9px;flex:none}
 </style>
 </head>
 <body>
@@ -398,8 +400,8 @@ html,body{background:var(--papel);color:var(--preto)}
 
 <section class="galeria" id="trabalhos">
   <div class="abas" role="tablist">
-    <button role="tab" aria-selected="true" data-aba="fotos">Fotos</button>
-    <button role="tab" aria-selected="false" data-aba="filmes">Filmes</button>
+    <button role="tab" aria-selected="true" data-aba="filmes">Filmes</button>
+    <button role="tab" aria-selected="false" data-aba="fotos">Fotos</button>
   </div>
   <div class="grade" id="grade"></div>
 </section>
@@ -498,8 +500,10 @@ const F=[
 ];
 const $=id=>document.getElementById(id);
 const letras=['B','R','A','G','A'];
-$('faixas').innerHTML=[0,1,2,3,4].map(i=>{const p=P[i];const l=letras[i];
- return `<button class="faixa" data-story="${i}" style="--tom:${p.tom};--t:${p.t}${i===4?';display:none':''}" ${i===4?'data-m':''}><img src="img/${p.capa||p.f[0]}.jpg" alt="${p.c}, foto de Braga Creative Studio" ${i>2?'loading="lazy"':''}>${l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:''}<span class="faixa__nome">${p.c}</span></button>`}).join('');
+const FX=[0,1,2,3,4];
+$('faixas').innerHTML=FX.map(i=>{const f=F[i];const l=letras[i];const n='filmes/'+f[7];
+ return `<button class="faixa faixa--filme" data-filme="${i}" style="--tom:${f[3]};--t:${f[4]}${i===4?';display:none':''}" ${i===4?'data-m':''} aria-label="Assistir ao filme ${f[0]}"><video src="${n}.mp4?v=3" poster="${n}.jpg?v=3" muted loop playsinline autoplay preload="${i>2?'metadata':'auto'}"></video>${l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:''}<span class="faixa__nome"><i class="faixa__play" aria-hidden="true"></i>${f[0]}</span></button>`}).join('');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.faixa video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 
 $('alvos').innerHTML=P.slice(0,6).map((p,i)=>`<li class="alvo" style="--tom:${p.tom}"><button data-story="${i}" style="display:contents"><i><img src="img/${p.f[0]}.jpg" alt="${p.c}, foto de Braga Creative Studio" style="object-position:${fp(p.f[0])}"></i><span>${p.c}</span></button></li>`).join('');
 const LOC=['marcelo-magno','stanley','places-world','nuy-atlantida','calzedonia','flor-linda','aura-zest'];const vsrc=(f)=>LOC.includes(f[7])?['filmes/'+f[7]+'.mp4?v=3','filmes/'+f[7]+'.jpg?v=3']:['https://braga-creative-studio.vercel.app/midia/loops/'+f[7]+'.mp4','https://braga-creative-studio.vercel.app/midia/posters/'+f[8]+'.jpg'];
@@ -512,7 +516,7 @@ document.addEventListener('pointercancel',()=>{sw0=null},true);
 document.addEventListener('click',e=>{if(Date.now()-swOk<400&&e.target.closest('.peca[data-p]')&&!e.target.closest('.passa')){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('.passa');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest('.peca'),p=P[+c.dataset.p],n=p.f.length,k=((+c.dataset.k+ +b.dataset.d)%n+n)%n;c.dataset.k=k;{const im=c.querySelector('.peca__midia img');im.src='img/'+p.f[k]+'.jpg';im.style.objectPosition=fp(p.f[k])}c.querySelectorAll('.pontos i').forEach((d,j)=>d.classList.toggle('on',j===dOn(k,n)))},true);
 const filmes=()=>F.map((f,i)=>`<a class="peca ${f[6]?'larga':''}" href="#trabalhos" data-filme="${i}" style="--tom:${f[3]};--t:${f[4]}">${capa(f)}<span class="peca__texto"><b>${f[0]}</b><small>${f[1]}</small></span><span class="peca__dur">${f[2]}</span><i class="vela"></i></a>`).join('');
-let aba='fotos';
+let aba='filmes';
 const grade=()=>{$('grade').classList.toggle('grade--filmes',aba!=='fotos');$('grade').innerHTML=aba==='fotos'?fotos():filmes();obs()};
 document.querySelector('.abas').addEventListener('click',e=>{const b=e.target.closest('[data-aba]');if(!b)return;aba=b.dataset.aba;document.querySelectorAll('[data-aba]').forEach(x=>x.setAttribute('aria-selected',x===b));grade()});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target)}}),{threshold:.25});
