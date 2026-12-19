@@ -501,7 +501,7 @@ const F=[
 ];
 const $=id=>document.getElementById(id);
 const letras=['B','R','A','G','A'];
-const FX=[['f',0],['f',1],['f',2],['f',3],['f',4]];
+const FX=[['f',0],['f',1],['f',5],['f',3],['f',4]];
 $('faixas').innerHTML=FX.map(([t,j,fy],i)=>{const l=letras[i];const sv=l?`<svg viewBox="0 0 205.5 581.7" preserveAspectRatio="none"><path style="fill:var(--limao)" fill-rule="evenodd" d="${L[l]}"/></svg>`:'';const m=i===4?';display:none':'',dm=i===4?'data-m':'';
  if(t==='p'){const p=P[j];return `<button class="faixa" data-story="${j}" style="--tom:${p.tom};--t:${p.t}${m}" ${dm}><img src="img/${p.capa||p.f[0]}.jpg" alt="${p.c}, foto de Braga Creative Studio, Florianópolis" style="--fy:${fy}">${sv}<span class="faixa__nome">${p.c}</span></button>`}
  const f=F[j],n='filmes/'+f[7];
